@@ -15,8 +15,6 @@ services:
       - "./etc/traefik/traefik.yaml:/etc/traefik/traefik.yaml" # mount config
       - "./etc/traefik/traefik-dynamic-config.yaml:/traefik-dynamic-config.yaml"
     labels:
-      prometheus.port: 8082
-
       # Points all the hosts for the workspace to this particular service internally
       # allowing you to access the services from other containers via this service.
       # Typically useful if you're using some sort of reverse proxy to handle
@@ -30,8 +28,8 @@ services:
     volumes:
       - .:/docs
     labels:
-      - "traefik.http.routers.api.rule=Host(`${DOCS_HOST}`)"
+      - "traefik.http.routers.local-env-mkdocs.rule=Host(`${DOCS_HOST}`)"
       - "traefik.enable=true"
-      - "traefik.http.routers.api.entrypoints=websecure"
-      - "traefik.http.services.api.loadbalancer.server.port=8000"
-      - "traefik.http.routers.api.tls=true"
+      - "traefik.http.routers.local-env-mkdocs.entrypoints=websecure"
+      - "traefik.http.services.local-env-mkdocs.loadbalancer.server.port=8000"
+      - "traefik.http.routers.local-env-mkdocs.tls=true"

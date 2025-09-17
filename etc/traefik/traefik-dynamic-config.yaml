@@ -4,3 +4,6 @@ tls:
 
     - certFile: /certs/_.panoptes.test.cert
       keyFile: /certs/_.panoptes.test.key
+
+    - certFile: /certs/panoptes.test.cert
+      keyFile: /certs/panoptes.test.key
