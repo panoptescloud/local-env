@@ -1,0 +1,4 @@
+# --- Purposely not gitignored, won't be putting anything sensitive in here
+
+# The url that will be used for exposing the mkdocs dev server
+DOCS_HOST=local-env-docs.panoptes.test

@@ -1,0 +1,37 @@
+networks:
+  blah:
+
+services:
+  traefik:
+    image: "traefik:v2.9.1"
+    ports:
+      # The HTTP port
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro" # listen to docker events
+      # - "${PANOPTES_ETC_TRAEFIK_DIR}/tls/certs/:/certs/" # mount certs
+      - "./etc/traefik/traefik.yaml:/etc/traefik/traefik.yaml" # mount config
+      - "./etc/traefik/traefik-dynamic-config.yaml:/traefik-dynamic-config.yaml"
+    labels:
+      prometheus.port: 8082
+
+      # Points all the hosts for the workspace to this particular service internally
+      # allowing you to access the services from other containers via this service.
+      # Typically useful if you're using some sort of reverse proxy to handle
+      # all traffic routing.
+      orca.pantoptescloud.tls/inject-certs: "/certs/"
+
+  mkdocs:
+    build:
+      context: .
+      dockerfile: ./etc/mkdocs/Dockerfile
+    volumes:
+      - .:/docs
+    labels:
+      - "traefik.http.routers.api.rule=Host(`${DOCS_HOST}`)"
+      - "traefik.enable=true"
+      - "traefik.http.routers.api.entrypoints=websecure"
+      - "traefik.http.services.api.loadbalancer.server.port=8000"
+      - "traefik.http.routers.api.tls=true"

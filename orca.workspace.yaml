@@ -1,0 +1,23 @@
+name: "panoptes"
+
+overlays:
+  network:
+    enabled: true
+    createIn: local-env
+    disableAliases: false
+
+projects:
+- name: local-env
+  base: true
+  repository:
+    self: true
+- name: api
+  repository:
+    ssh: git@github.com:panoptescloud/api.git
+  requires:
+    - local-env
+- name: web
+  repository:
+    ssh: git@github.com:panoptescloud/web.git
+  requires:
+    - local-env
