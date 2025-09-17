@@ -1,0 +1,6 @@
+tls:
+  domains:
+  certificates:
+
+    - certFile: /certs/_.panoptes.test.cert
+      keyFile: /certs/_.panoptes.test.key
